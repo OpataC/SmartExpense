@@ -12,7 +12,7 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="{% url 'expense-list' %}">SmartExpense</a>
+        <a class="navbar-brand fw-bold" href="{% url 'expense-list' %}">Smart Expense Tracker</a>
         <div class="d-flex align-items-center">
             {% if user.is_authenticated %}
                 <span class="text-light me-3">👋 Hello, <strong>{{ user.username }}</strong></span>
