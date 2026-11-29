@@ -2,51 +2,58 @@
 {% load humanize %}
 
 {% block content %}
-<!-- Responsive Page Header -->
-<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-4">
-    <div>
-        <h2 class="mb-1">My Expenses</h2>
+<!-- Compact Responsive Page Header -->
+<div class="card border-0 shadow-sm mb-3 mb-md-4">
+    <div class="card-body p-2 px-3 p-sm-4 d-flex justify-content-between align-items-center gap-2">
+        <div class="border-start border-primary border-4 ps-2 ps-sm-3">
+            <h4 class="fw-bold text-dark mb-0 fs-5 fs-md-2">My Expenses</h4>
+            <p class="text-muted small mb-0">
+                Stop guessing where your money goes. Start tracking.
+            </p>
+        </div>
+        <a href="{% url 'expense-create' %}" class="btn btn-primary btn-sm px-3 py-2 fw-semibold text-nowrap">
+            + New
+        </a>
     </div>
-    <a href="{% url 'expense-create' %}" class="btn btn-primary text-nowrap">+ New Expense</a>
 </div>
 
-<!-- Responsive Summary Cards Row (1 col on phones, 2 on tablets, 4 on desktop) -->
-<div class="row g-3 mb-4">
-    <div class="col-12 col-sm-6 col-lg-3">
+<!-- Compact Summary Cards Row (2 per row on mobile, 4 per row on desktop) -->
+<div class="row g-2 g-md-3 mb-3 mb-md-4">
+    <div class="col-6 col-lg-3">
         <div class="card text-white bg-success shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="card-title text-uppercase opacity-75">Total Spent (USD)</h6>
-                <h3 class="card-text fw-bold mb-0">${{ total_usd|floatformat:2|intcomma }}</h3>
+            <div class="card-body p-2 px-3 p-md-3">
+                <small class="d-block text-uppercase opacity-75 fw-semibold" style="font-size: 0.7rem;">Total Spent (USD)</small>
+                <h5 class="card-text fw-bold mb-0 fs-6 fs-md-3">${{ total_usd|floatformat:2|intcomma }}</h5>
             </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-lg-3">
+    <div class="col-6 col-lg-3">
         <div class="card text-white bg-danger shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="card-title text-uppercase opacity-75">Total M-Pesa Charges</h6>
-                <h3 class="card-text fw-bold mb-0">KES {{ total_mpesa_fees|floatformat:2|intcomma }}</h3>
+            <div class="card-body p-2 px-3 p-md-3">
+                <small class="d-block text-uppercase opacity-75 fw-semibold" style="font-size: 0.7rem;">M-Pesa Charges</small>
+                <h5 class="card-text fw-bold mb-0 fs-6 fs-md-3">KES {{ total_mpesa_fees|floatformat:2|intcomma }}</h5>
             </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-lg-3">
+    <div class="col-6 col-lg-3">
         <div class="card text-white bg-primary shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="card-title text-uppercase opacity-75">Total Transactions</h6>
-                <h3 class="card-text fw-bold mb-0">{{ total_count|intcomma }}</h3>
+            <div class="card-body p-2 px-3 p-md-3">
+                <small class="d-block text-uppercase opacity-75 fw-semibold" style="font-size: 0.7rem;">Transactions</small>
+                <h5 class="card-text fw-bold mb-0 fs-6 fs-md-3">{{ total_count|intcomma }}</h5>
             </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-lg-3">
+    <div class="col-6 col-lg-3">
         <div class="card text-dark bg-warning shadow-sm h-100">
-            <div class="card-body">
-                <h6 class="card-title text-uppercase opacity-75">Top Spending Category</h6>
-                <h3 class="card-text fw-bold mb-0">{{ top_category }}</h3>
+            <div class="card-body p-2 px-3 p-md-3">
+                <small class="d-block text-uppercase opacity-75 fw-semibold" style="font-size: 0.7rem;">Top Category</small>
+                <h5 class="card-text fw-bold mb-0 fs-6 fs-md-3 text-truncate">{{ top_category }}</h5>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Responsive Expenses Section (Desktop Table + Mobile Collapsible Cards) -->
+<!-- Responsive Expenses Section (Desktop Table + Compact Mobile Collapsible Cards) -->
 <div class="card shadow-sm">
     <div class="card-body p-2 p-sm-3">
         {% if expenses %}
@@ -103,71 +110,72 @@
                 </table>
             </div>
 
-            <!-- 2. MOBILE VIEW: Styled Collapsible Cards (Visible only on phones < 768px) -->
+            <!-- 2. COMPACT MOBILE VIEW (Visible only on phones < 768px) -->
             <div class="d-md-none">
                 {% for expense in expenses %}
-                <div class="card border shadow-sm mb-3">
-                    <div class="card-body p-3">
+                <div class="card border shadow-sm mb-2">
+                    <div class="card-body p-2 px-3">
                         <!-- Top Row: Title, Category & USD Total -->
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <div>
-                                <h6 class="fw-bold mb-1 text-dark">{{ expense.title }}</h6>
-                                <div class="d-flex flex-wrap align-items-center gap-1">
-                                    <span class="badge bg-secondary">{{ expense.category|default:"Uncategorized" }}</span>
-                                    <small class="text-muted">{{ expense.date }}</small>
+                                <div class="fw-bold small text-dark">{{ expense.title }}</div>
+                                <div class="d-flex flex-wrap align-items-center gap-1 mt-1">
+                                    <span class="badge bg-secondary" style="font-size: 0.68rem;">{{ expense.category|default:"Uncategorized" }}</span>
+                                    <span class="text-muted" style="font-size: 0.72rem;">{{ expense.date }}</span>
                                 </div>
                             </div>
                             <div class="text-end">
-                                <span class="fw-bold text-success fs-6 d-block">${{ expense.converted_amount_usd|floatformat:2|intcomma }}</span>
-                                <small class="text-muted text-nowrap">{{ expense.amount|floatformat:2|intcomma }} {{ expense.currency }}</small>
+                                <span class="fw-bold text-success small d-block">${{ expense.converted_amount_usd|floatformat:2|intcomma }}</span>
+                                <span class="text-muted text-nowrap" style="font-size: 0.72rem;">{{ expense.amount|floatformat:2|intcomma }} {{ expense.currency }}</span>
                             </div>
                         </div>
 
-                        <!-- Styled Action Bar for Expanding Details -->
-                        <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
-                            <button class="btn btn-outline-primary btn-sm rounded-pill px-3 d-inline-flex align-items-center gap-1"
+                        <!-- Compact Action Bar -->
+                        <div class="mt-2 pt-2 border-top d-flex justify-content-between align-items-center">
+                            <button class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2 d-inline-flex align-items-center gap-1"
+                                    style="font-size: 0.75rem;"
                                     type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#expenseDetail{{ expense.pk }}"
                                     aria-expanded="false">
                                 <span>Details &amp; Actions</span>
-                                <svg xmlns="http://w3.org" width="12" height="12" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                                <svg xmlns="http://w3.org" width="11" height="11" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
                                 </svg>
                             </button>
 
                             {% if expense.mpesa_charge > 0 %}
-                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle" style="font-size: 0.7rem;">
                                     Fee: +{{ expense.mpesa_charge|floatformat:2|intcomma }} KES
                                 </span>
                             {% else %}
-                                <span class="badge bg-light text-muted border">Fee: 0.00 KES</span>
+                                <span class="badge bg-light text-muted border" style="font-size: 0.7rem;">Fee: 0.00 KES</span>
                             {% endif %}
                         </div>
 
-                                          <!-- Collapsible Body Panel -->
+                           <!-- Collapsible Body Panel -->
                         <div class="collapse mt-2" id="expenseDetail{{ expense.pk }}">
-                            <div class="bg-light rounded p-2 px-3 border mt-1">
-                                <div class="d-flex justify-content-between small py-1 border-bottom">
+                            <div class="bg-light rounded p-2 border mt-1" style="font-size: 0.78rem;">
+                                <div class="d-flex justify-content-between py-1 border-bottom">
                                     <span class="text-muted">M-Pesa Charges</span>
                                     <span class="fw-semibold {% if expense.mpesa_charge > 0 %}text-danger{% endif %}">
                                         {% if expense.mpesa_charge > 0 %}+{{ expense.mpesa_charge|floatformat:2|intcomma }} KES{% else %}0.00 KES{% endif %}
                                     </span>
                                 </div>
-                                <div class="d-flex justify-content-between small py-1 {% if expense.notes %}border-bottom{% endif %}">
+                                <div class="d-flex justify-content-between py-1 {% if expense.notes %}border-bottom{% endif %}">
                                     <span class="text-muted">Today's Rate</span>
                                     <span class="fw-medium">1 {{ expense.currency }} = {{ expense.exchange_rate|floatformat:5 }} USD</span>
                                 </div>
                                 {% if expense.notes %}
-                                <div class="small pt-1">
+                                <div class="pt-1">
                                     <span class="text-muted d-block">Notes:</span>
                                     <span class="text-dark">{{ expense.notes }}</span>
                                 </div>
                                 {% endif %}
 
-                                <div class="d-flex gap-2 mt-3">
-                                    <a href="{% url 'expense-update' expense.pk %}" class="btn btn-sm btn-warning fw-semibold flex-fill">Edit</a>
-                                    <a href="{% url 'expense-delete' expense.pk %}" class="btn btn-sm btn-danger fw-semibold flex-fill">Delete</a>
+                                <div class="d-flex gap-2 mt-2">
+                                    <a href="{% url 'expense-update' expense.pk %}" class="btn btn-sm btn-warning py-1 fw-semibold flex-fill" style="font-size: 0.78rem;">Edit</a>
+                                    <a href="{% url 'expense-delete' expense.pk %}" class="btn btn-sm btn-danger py-1 fw-semibold flex-fill" style="font-size: 0.78rem;">Delete</a>
                                 </div>
                             </div>
                         </div>
