@@ -1,14 +1,17 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>My Expenses</h2>
-    <a href="{% url 'expense-create' %}" class="btn btn-primary">+ New Expense</a>
+<!-- Responsive Page Header -->
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">My Expenses</h2>
+    </div>
+    <a href="{% url 'expense-create' %}" class="btn btn-primary text-nowrap">+ New Expense</a>
 </div>
 
-<!-- Summary Cards Row -->
+<!-- Responsive Summary Cards Row (1 col on phones, 2 on tablets, 4 on desktop) -->
 <div class="row g-3 mb-4">
-    <div class="col-md-3">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="card text-white bg-success shadow-sm h-100">
             <div class="card-body">
                 <h6 class="card-title text-uppercase opacity-75">Total Spent (USD)</h6>
@@ -16,15 +19,15 @@
             </div>
         </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="card text-white bg-danger shadow-sm h-100">
             <div class="card-body">
-                <h6 class="card-title text-uppercase opacity-75">Total M-Pesa Fees</h6>
+                <h6 class="card-title text-uppercase opacity-75">Total M-Pesa Charges</h6>
                 <h3 class="card-text fw-bold mb-0">KES {{ total_mpesa_fees|floatformat:2 }}</h3>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="card text-white bg-primary shadow-sm h-100">
             <div class="card-body">
                 <h6 class="card-title text-uppercase opacity-75">Total Transactions</h6>
@@ -32,7 +35,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="card text-dark bg-warning shadow-sm h-100">
             <div class="card-body">
                 <h6 class="card-title text-uppercase opacity-75">Top Spending Category</h6>
@@ -42,19 +45,19 @@
     </div>
 </div>
 
-<!-- Expenses Table -->
+<!-- Responsive Expenses Table -->
 <div class="card shadow-sm">
-    <div class="card-body">
+    <div class="card-body p-2 p-sm-3">
         {% if expenses %}
             <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle">
-                    <thead class="table-dark">
+                <table class="table table-bordered table-hover align-middle mb-0">
+                    <thead class="table-dark text-nowrap">
                         <tr>
                             <th>Date</th>
                             <th>Title</th>
                             <th>Category</th>
                             <th>Original Amount</th>
-                            <th>M-Pesa Fee</th>
+                            <th>M-Pesa Charges</th>
                             <th>Today's Rate</th>
                             <th>Total (USD)</th>
                             <th>Actions</th>
@@ -63,29 +66,33 @@
                     <tbody>
                         {% for expense in expenses %}
                         <tr>
-                            <td>{{ expense.date }}</td>
-                            <td>
+                            <td class="text-nowrap">{{ expense.date }}</td>
+                            <td style="min-width: 140px;">
                                 <strong>{{ expense.title }}</strong>
                                 {% if expense.notes %}
                                     <br><small class="text-muted">{{ expense.notes }}</small>
                                 {% endif %}
                             </td>
-                            <td><span class="badge bg-secondary">{{ expense.category|default:"Uncategorized" }}</span></td>
-                            <td>{{ expense.amount }} {{ expense.currency }}</td>
-                            <td>
+                            <td class="text-nowrap">
+                                <span class="badge bg-secondary">{{ expense.category|default:"Uncategorized" }}</span>
+                            </td>
+                            <td class="text-nowrap">{{ expense.amount }} {{ expense.currency }}</td>
+                            <td class="text-nowrap">
                                 {% if expense.mpesa_charge > 0 %}
                                     <span class="text-danger fw-semibold">+{{ expense.mpesa_charge }} KES</span>
                                 {% else %}
                                     <span class="text-muted small">0.00 KES</span>
                                 {% endif %}
                             </td>
-                            <td class="text-muted small">
+                            <td class="text-muted small text-nowrap">
                                 1 {{ expense.currency }} = {{ expense.exchange_rate|floatformat:5 }} USD
                             </td>
-                            <td class="fw-bold text-success">${{ expense.converted_amount_usd|floatformat:2 }}</td>
-                            <td>
-                                <a href="{% url 'expense-update' expense.pk %}" class="btn btn-sm btn-warning">Edit</a>
-                                <a href="{% url 'expense-delete' expense.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                            <td class="fw-bold text-success text-nowrap">${{ expense.converted_amount_usd|floatformat:2 }}</td>
+                            <td class="text-nowrap">
+                                <div class="d-flex gap-1">
+                                    <a href="{% url 'expense-update' expense.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                                    <a href="{% url 'expense-delete' expense.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}
