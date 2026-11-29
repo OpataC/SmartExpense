@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Expenses</h2>
+    <a href="{% url 'expense-create' %}" class="btn btn-primary">+ New Expense</a>
+</div>
+
+<!-- Summary Cards Row -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase opacity-75">Total Spent (USD)</h6>
+                <h3 class="card-text fw-bold mb-0">${{ total_usd|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase opacity-75">Total M-Pesa Fees</h6>
+                <h3 class="card-text fw-bold mb-0">KES {{ total_mpesa_fees|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase opacity-75">Total Transactions</h6>
+                <h3 class="card-text fw-bold mb-0">{{ total_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-dark bg-warning shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title text-uppercase opacity-75">Top Spending Category</h6>
+                <h3 class="card-text fw-bold mb-0">{{ top_category }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Expenses Table -->
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if expenses %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Original Amount</th>
+                            <th>M-Pesa Fee</th>
+                            <th>Today's Rate</th>
+                            <th>Total (USD)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expense in expenses %}
+                        <tr>
+                            <td>{{ expense.date }}</td>
+                            <td>
+                                <strong>{{ expense.title }}</strong>
+                                {% if expense.notes %}
+                                    <br><small class="text-muted">{{ expense.notes }}</small>
+                                {% endif %}
+                            </td>
+                            <td><span class="badge bg-secondary">{{ expense.category|default:"Uncategorized" }}</span></td>
+                            <td>{{ expense.amount }} {{ expense.currency }}</td>
+                            <td>
+                                {% if expense.mpesa_charge > 0 %}
+                                    <span class="text-danger fw-semibold">+{{ expense.mpesa_charge }} KES</span>
+                                {% else %}
+                                    <span class="text-muted small">0.00 KES</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted small">
+                                1 {{ expense.currency }} = {{ expense.exchange_rate|floatformat:5 }} USD
+                            </td>
+                            <td class="fw-bold text-success">${{ expense.converted_amount_usd|floatformat:2 }}</td>
+                            <td>
+                                <a href="{% url 'expense-update' expense.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="{% url 'expense-delete' expense.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <p class="text-muted mb-3">You haven't recorded any expenses yet.</p>
+                <a href="{% url 'expense-create' %}" class="btn btn-primary">Add Your First Expense</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

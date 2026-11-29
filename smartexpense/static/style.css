@@ -1,0 +1,21 @@
+/* Vertical column dividers for the expenses table */
+.table {
+    border: 1px solid #dee2e6;
+}
+
+.table th,
+.table td {
+    border-right: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+/* Subtle vertical dividers inside the dark table header */
+.table thead.table-dark th {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Remove extra right border on the last column (Actions) */
+.table th:last-child,
+.table td:last-child {
+    border-right: none;
+}
